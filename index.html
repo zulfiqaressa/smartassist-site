@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 
@@ -87,32 +87,33 @@
 <section id="how">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">How the system works</div>
-      <h2>One path, from signal to <span class="serif">booked</span> meeting.</h2>
+      <div class="eyebrow">Workflows</div>
+      <h2>Five workflows we built, <span class="serif">running live.</span></h2>
       <p>Most outbound starts with a bought list and hopes for the best. We start with the market, add the signals that show who is ready, and only then write. Every step is checked before the next one runs.</p>
     </div>
     <div class="live" id="live">
+      <div class="lv-tabs" id="lv-tabs" role="tablist" aria-label="Workflows"></div>
       <div class="live-bar">
-        <span class="live-dot"></span><b>signal-to-meeting</b><span class="live-tag">n8n · production</span>
+        <span class="live-dot"></span><b id="lv-slug">workflow</b><span class="live-tag">n8n · production</span>
         <span class="live-state" id="live-state">Executing</span>
       </div>
+      <p class="lv-desc" id="lv-desc"></p>
       <div class="live-body">
         <div class="lv-canvas" id="lv-canvas">
           <svg class="lv-wires" id="lv-wires" aria-hidden="true"></svg>
-          <div class="lv-node trig" data-i="0" style="--x:1%;--y:38%"><div class="lv-t"><span class="lv-ic">⏱</span>Every morning</div><small>Schedule trigger</small><span class="lv-n">1 run</span></div>
-          <div class="lv-node" data-i="1" style="--x:21%;--y:8%"><div class="lv-t"><span class="lv-ic">📡</span>New signals</div><small>Awards, hires, funding</small><span class="lv-n" data-to="412">0 items</span></div>
-          <div class="lv-node" data-i="2" style="--x:21%;--y:66%"><div class="lv-t"><span class="lv-ic">🧮</span>Match to market</div><small>Fit, size, region</small><span class="lv-n" data-to="138">0 items</span></div>
-          <div class="lv-node" data-i="3" style="--x:41%;--y:38%"><div class="lv-t"><span class="lv-ic">✉️</span>Enrich + verify</div><small>Waterfall, 3 providers</small><span class="lv-n" data-to="121">0 items</span></div>
-          <div class="lv-node ai" data-i="4" style="--x:61%;--y:8%"><div class="lv-t"><span class="lv-ic">✦</span>Score + write</div><small>Tier, reason, opener</small><span class="lv-n" data-to="47">0 items</span></div>
-          <div class="lv-node" data-i="5" style="--x:61%;--y:66%"><div class="lv-t"><span class="lv-ic">↗</span>Send</div><small>LinkedIn + email</small><span class="lv-n" data-to="47">0 items</span></div>
-          <div class="lv-node out" data-i="6" style="--x:81.5%;--y:38%"><div class="lv-t"><span class="lv-ic">✓</span>Reply: real yes</div><small>To the owner + CRM</small><span class="lv-n" data-to="3">0 items</span></div>
+          <div id="lv-nodes"></div>
         </div>
         <div class="lv-log" id="lv-log" aria-live="off">
           <div class="lv-log-h">Execution log</div>
           <div class="lv-lines" id="lv-lines"></div>
         </div>
       </div>
-      <div class="live-cap">A simplified view of one workflow we build. Counts are illustrative, the shape is real.</div>
+      <div class="lv-foot">
+        <button class="lv-arrow" id="lv-prev" type="button" aria-label="Previous workflow">←</button>
+        <div class="lv-dots" id="lv-dots"></div>
+        <button class="lv-arrow" id="lv-next" type="button" aria-label="Next workflow">→</button>
+        <span class="lv-cap">Simplified views of workflows our founder built and runs. Counts are illustrative, the shapes are real.</span>
+      </div>
     </div>
     <div class="tools">
       <span class="pill">Clay</span><span class="pill">HeyReach</span><span class="pill">Instantly</span><span class="pill">Smartlead</span><span class="pill">n8n</span><span class="pill">HubSpot</span><span class="pill">Slack</span><span class="pill">Apollo</span><span class="pill">Apify</span><span class="pill">Loopster</span><span class="pill">Cal.com</span><span class="pill">Fathom</span><span class="pill">Claude</span>
@@ -387,6 +388,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=3"></script>
+<script src="site.js?v=4"></script>
 </body>
 </html>
