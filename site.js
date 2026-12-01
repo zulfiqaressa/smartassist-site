@@ -1,5 +1,5 @@
 // ---- Settings: change these two lines when the booking page and email exist ----
-const BOOKING_URL = "https://www.linkedin.com/in/zee195"; // replace with your Cal.com link, e.g. https://cal.com/<you>/intro
+const BOOKING_URL = "https://calendar.app.google/KXvd7JVzupFd7532A"; // Google Calendar booking page
 const CONTACT_EMAIL = ""; // e.g. hello@yourdomain.com (leave empty to hide)
 
 document.querySelectorAll(".js-book").forEach(a => { a.href = BOOKING_URL; a.target = "_blank"; a.rel = "noopener"; });
