@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 
@@ -321,23 +321,48 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">What clients say</div>
-      <h2>Rated 4.8 out of 5 across 19 reviews.</h2>
+      <h2>Rated 4.8 out of 5 across <span class="serif">19 reviews.</span></h2>
+      <p>Word for word from clients, across outbound, research and Clay projects.</p>
     </div>
-    <div class="quotes">
-      <div class="card quote-card">
-        <div class="stars">★★★★★</div>
-        <blockquote>"Strong Clay automation skills and very reliable. Clean build, great communication, and the automation worked exactly as expected."</blockquote>
-        <div class="by">Marketing team · LinkedIn engagement data into Clay</div>
+    <div class="rv" id="rv" aria-roledescription="carousel" aria-label="Client reviews">
+      <span class="rv-mark" aria-hidden="true">“</span>
+      <div class="rv-track" id="rv-track">
+        <figure class="rv-slide rv-long" data-i="0">
+          <div class="stars">★★★★★</div>
+          <blockquote>I run a tech consulting business that works with complex enterprise sales and very demanding large clients, and Zulifqar integrated into that environment quickly. He listens, asks the right questions, and understands context before acting. His reliability and judgment gave me confidence to hand off important work. I started three businesses, and one grew to 40 million with 700 people. I wish I had 10 like Zulfiqar!</blockquote>
+          <figcaption><span class="rv-av">EG</span><span><b>Edward G.</b><small>Founder, tech consulting · Clay signal and scoring system</small></span></figcaption>
+        </figure>
+        <figure class="rv-slide" data-i="1" aria-hidden="true">
+          <div class="stars">★★★★★</div>
+          <blockquote>Strong Clay automation skills and very reliable. Clean build, great communication, and the automation worked exactly as expected.</blockquote>
+          <figcaption><span class="rv-av">CA</span><span><b>Clay automation client</b><small>Marketing team · LinkedIn engagement data into Clay · Jan 2026</small></span></figcaption>
+        </figure>
+        <figure class="rv-slide" data-i="2" aria-hidden="true">
+          <div class="stars">★★★★★</div>
+          <blockquote>Zulfiqar did Great work for me he over delivered every time., It will be an honer to continue to work with him on future projects!</blockquote>
+          <figcaption><span class="rv-av">BD</span><span><b>Business development client</b><small>Founder · Business development and market analysis · Oct 2023</small></span></figcaption>
+        </figure>
+        <figure class="rv-slide" data-i="3" aria-hidden="true">
+          <div class="stars">★★★★★</div>
+          <blockquote>Working with Zulfiqar is a pleasure! . I highly recommend him to Anybody looking to get the Job done Efficiently and on time . He is an Amazingly smart guy when you speak with him…</blockquote>
+          <figcaption><span class="rv-av">AV</span><span><b>Anthony V.</b><small>Client · Target market research · Sep 2023</small></span></figcaption>
+        </figure>
+        <figure class="rv-slide" data-i="4" aria-hidden="true">
+          <div class="stars">★★★★★</div>
+          <blockquote>absolutely fantastic has really helped to build a good and solid team and helped my business well from the start</blockquote>
+          <figcaption><span class="rv-av">SC</span><span><b>Sales client</b><small>Founder · Sales and business development · Dec 2022</small></span></figcaption>
+        </figure>
+        <figure class="rv-slide" data-i="5" aria-hidden="true">
+          <div class="stars">★★★★★</div>
+          <blockquote>Zulfiqar was great to work with!</blockquote>
+          <figcaption><span class="rv-av">LG</span><span><b>Lead generation client</b><small>Client · Sales and lead generation · Jul 2025</small></span></figcaption>
+        </figure>
       </div>
-      <div class="card quote-card">
-        <div class="stars">★★★★★</div>
-        <blockquote>"I run a tech consulting business that works with complex enterprise sales and very demanding large clients, and Zulifqar integrated into that environment quickly. He listens, asks..."</blockquote>
-        <div class="by">Founder · tech consulting firm</div>
-      </div>
-      <div class="card quote-card">
-        <div class="stars">★★★★★</div>
-        <blockquote>26 projects and 1,400+ hours of delivery, with a 4.8 out of 5 average across 19 reviews.</blockquote>
-        <div class="by">Client record, Nov 2025 to Nov 2026</div>
+      <div class="rv-foot">
+        <button class="lv-arrow" id="rv-prev" type="button" aria-label="Previous review">←</button>
+        <div class="rv-dots" id="rv-dots"></div>
+        <button class="lv-arrow" id="rv-next" type="button" aria-label="Next review">→</button>
+        <span class="rv-count" id="rv-count">1 / 6</span>
       </div>
     </div>
   </div>
@@ -432,6 +457,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=5"></script>
+<script src="site.js?v=6"></script>
 </body>
 </html>

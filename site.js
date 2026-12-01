@@ -275,3 +275,32 @@ if (cv && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     vids.forEach(v => { v.hidden = !(t.dataset.f === "all" || v.dataset.cat === t.dataset.f); });
   }));
 })();
+
+// ---- Reviews slider ----
+(() => {
+  const rv = document.getElementById("rv");
+  if (!rv) return;
+  const slides = [...rv.querySelectorAll(".rv-slide")], dots = document.getElementById("rv-dots"), count = document.getElementById("rv-count");
+  const DUR = 7000, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let cur = 0, timer = null, paused = false;
+  slides.forEach((_, i) => { const d = document.createElement("button"); d.type = "button"; d.setAttribute("aria-label", "Review " + (i + 1)); d.innerHTML = "<i></i>"; d.onclick = () => show(i, true); dots.appendChild(d); });
+  const bar = () => {
+    [...dots.children].forEach((d, i) => { d.setAttribute("aria-current", i === cur); const b = d.querySelector("i"); b.style.transition = "none"; b.style.transform = i < cur ? "scaleX(1)" : "scaleX(0)"; });
+    if (reduce || paused) return;
+    const b = dots.children[cur].querySelector("i");
+    requestAnimationFrame(() => requestAnimationFrame(() => { b.style.transition = `transform ${DUR}ms linear`; b.style.transform = "scaleX(1)"; }));
+  };
+  const schedule = () => { clearTimeout(timer); if (!reduce && !paused) timer = setTimeout(() => show((cur + 1) % slides.length), DUR); };
+  const show = i => {
+    slides.forEach((s, k) => { s.classList.toggle("out", k === cur && k !== i); s.classList.toggle("on", k === i); s.setAttribute("aria-hidden", k !== i); });
+    cur = i; count.textContent = `${i + 1} / ${slides.length}`; bar(); schedule();
+  };
+  document.getElementById("rv-prev").onclick = () => show((cur + slides.length - 1) % slides.length);
+  document.getElementById("rv-next").onclick = () => show((cur + 1) % slides.length);
+  rv.addEventListener("mouseenter", () => { paused = true; clearTimeout(timer); bar(); });
+  rv.addEventListener("mouseleave", () => { paused = false; bar(); schedule(); });
+  let x0 = null;
+  rv.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  rv.addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show((cur + (dx < 0 ? 1 : slides.length - 1)) % slides.length); x0 = null; });
+  show(0);
+})();

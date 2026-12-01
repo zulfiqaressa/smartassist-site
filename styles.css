@@ -370,3 +370,26 @@ footer a:hover { color: var(--ink); }
 .card.vid p { font-size: 14.5px; margin: 0 6px; color: var(--body); }
 @media (max-width: 960px) { .vids { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .vids { grid-template-columns: 1fr; } }
+
+/* reviews slider */
+.rv { position: relative; max-width: 920px; margin: 0 auto; background: linear-gradient(180deg, rgba(0,240,181,.06), var(--card) 45%); border: 1px solid rgba(0,240,181,.28); border-radius: 22px; box-shadow: var(--glow); padding: 48px 56px 22px; overflow: hidden; }
+.rv-mark { position: absolute; top: -18px; left: 30px; font: 800 160px/1 "Inter", sans-serif; color: rgba(0,240,181,.12); pointer-events: none; }
+.rv-track { position: relative; display: grid; }
+.rv-slide { grid-area: 1 / 1; margin: 0; opacity: 0; transform: translateX(28px); transition: opacity .55s ease, transform .55s ease; pointer-events: none; }
+.rv-slide.on { opacity: 1; transform: none; pointer-events: auto; }
+.rv-slide.out { transform: translateX(-28px); }
+.rv-slide .stars { color: var(--accent); letter-spacing: 4px; font-size: 15px; margin-bottom: 18px; }
+.rv-slide blockquote { margin: 0; color: var(--ink); font-size: clamp(22px, 2.6vw, 30px); line-height: 1.4; font-weight: 500; letter-spacing: -0.01em; }
+.rv-slide.rv-long blockquote { font-size: clamp(19px, 2vw, 23px); line-height: 1.5; }
+.rv-slide figcaption { display: flex; align-items: center; gap: 14px; margin-top: 28px; }
+.rv-av { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--accent-ink); display: grid; place-items: center; font: 700 14px "Inter", sans-serif; flex: none; }
+.rv-slide figcaption b { display: block; color: var(--ink); font-size: 16px; }
+.rv-slide figcaption small { display: block; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+.rv-foot { display: flex; align-items: center; gap: 12px; margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--line); }
+.rv-dots { display: flex; gap: 6px; }
+.rv-dots button { width: 22px; height: 6px; border-radius: 99px; border: 0; padding: 0; background: rgba(120,160,148,.25); cursor: pointer; position: relative; overflow: hidden; transition: width .3s; }
+.rv-dots button[aria-current="true"] { width: 40px; }
+.rv-dots button i { position: absolute; inset: 0; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+.rv-count { margin-left: auto; font: 500 13px "JetBrains Mono", monospace; color: var(--muted); }
+@media (max-width: 600px) { .rv { padding: 36px 22px 18px; } .rv-mark { font-size: 120px; left: 12px; } }
+@media (prefers-reduced-motion: reduce) { .rv-slide { transition: none; transform: none; } }
