@@ -266,3 +266,12 @@ if (cv && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   // first paint before it scrolls into view
   $("lv-slug").textContent = WF[0].slug; $("lv-desc").textContent = WF[0].desc; build(WF[0]); markUI(); requestAnimationFrame(draw);
 })();
+
+// ---- Loom filter ----
+(() => {
+  const tabs = document.querySelectorAll(".vid-tabs button"), vids = document.querySelectorAll(".card.vid");
+  tabs.forEach(t => t.addEventListener("click", () => {
+    tabs.forEach(x => x.setAttribute("aria-selected", x === t));
+    vids.forEach(v => { v.hidden = !(t.dataset.f === "all" || v.dataset.cat === t.dataset.f); });
+  }));
+})();
