@@ -360,7 +360,10 @@ footer a:hover { color: var(--ink); }
 .vid-tabs button span { font-family: "JetBrains Mono", monospace; font-size: 12px; opacity: .7; margin-left: 4px; }
 .vid-tabs button:hover { color: var(--ink); }
 .vid-tabs button[aria-selected="true"] { color: var(--accent-ink); background: linear-gradient(135deg, var(--accent), #79b6e0); border-color: transparent; }
-.vids { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.vids { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 4px 2px 8px; cursor: grab; }
+.vids::-webkit-scrollbar { display: none; }
+.vids.drag { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
+.vids .card.vid { flex: 0 0 calc((100% - 40px) / 3); scroll-snap-align: start; }
 .card.vid { padding: 14px 14px 22px; text-decoration: none; display: flex; flex-direction: column; }
 .card.vid[hidden] { display: none; }
 .vid-th { position: relative; border-radius: 10px; overflow: hidden; aspect-ratio: 16 / 10; margin-bottom: 16px; border: 1px solid var(--line); background: #141d26; }
@@ -373,8 +376,8 @@ footer a:hover { color: var(--ink); }
 .card.vid .tag { margin: 0 6px 8px; }
 .card.vid h3 { font-size: 18px; margin: 0 6px 8px; }
 .card.vid p { font-size: 14.5px; margin: 0 6px; color: var(--body); }
-@media (max-width: 960px) { .vids { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 600px) { .vids { grid-template-columns: 1fr; } }
+@media (max-width: 960px) { .vids .card.vid { flex-basis: calc((100% - 20px) / 2); } }
+@media (max-width: 600px) { .vids .card.vid { flex-basis: 86%; } }
 
 /* reviews slider */
 .rv { position: relative; max-width: 920px; margin: 0 auto; background: linear-gradient(180deg, rgba(95,162,208,.06), var(--card) 45%); border: 1px solid rgba(95,162,208,.28); border-radius: 22px; box-shadow: var(--glow); padding: 48px 56px 22px; overflow: hidden; }
@@ -400,3 +403,8 @@ footer a:hover { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .rv-slide { transition: none; transform: none; } }
 
 .logo-svg { width: 28px; height: 28px; flex: none; }
+.vid-slider { position: relative; }
+.vid-ctrl { display: flex; align-items: center; gap: 14px; margin-top: 22px; }
+.vid-progress { flex: 1; height: 3px; background: rgba(150,180,205,.18); border-radius: 99px; overflow: hidden; }
+.vid-progress i { display: block; height: 100%; width: 30%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 99px; transition: transform .25s ease, width .25s ease; }
+.lv-arrow:disabled { opacity: .35; cursor: default; }

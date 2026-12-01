@@ -267,40 +267,35 @@ if (cv && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   $("lv-slug").textContent = WF[0].slug; $("lv-desc").textContent = WF[0].desc; build(WF[0]); markUI(); requestAnimationFrame(draw);
 })();
 
-// ---- Loom filter ----
+// ---- Loom slider + filter ----
 (() => {
-  const tabs = document.querySelectorAll(".vid-tabs button"), vids = document.querySelectorAll(".card.vid");
+  const track = document.getElementById("vids");
+  if (!track) return;
+  const tabs = document.querySelectorAll(".vid-tabs button"), vids = [...track.querySelectorAll(".card.vid")];
+  const prev = document.getElementById("vid-prev"), next = document.getElementById("vid-next"), bar = document.getElementById("vid-bar");
+  const step = () => { const v = vids.find(x => !x.hidden); return v ? v.getBoundingClientRect().width + 20 : 300; };
+  const update = () => {
+    const max = track.scrollWidth - track.clientWidth;
+    const frac = max > 0 ? track.clientWidth / track.scrollWidth : 1;
+    bar.style.width = (frac * 100) + "%";
+    bar.style.transform = `translateX(${max > 0 ? (track.scrollLeft / max) * ((1 - frac) / frac) * 100 : 0}%)`;
+    prev.disabled = track.scrollLeft <= 2; next.disabled = track.scrollLeft >= max - 2;
+  };
+  prev.onclick = () => track.scrollBy({ left: -step(), behavior: "smooth" });
+  next.onclick = () => track.scrollBy({ left: step(), behavior: "smooth" });
+  track.addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  // drag to scroll on desktop, without breaking link clicks
+  let down = false, sx = 0, sl = 0, moved = false;
+  track.addEventListener("mousedown", e => { down = true; moved = false; sx = e.pageX; sl = track.scrollLeft; });
+  addEventListener("mousemove", e => { if (!down) return; const dx = e.pageX - sx; if (Math.abs(dx) > 5) { moved = true; track.classList.add("drag"); } track.scrollLeft = sl - dx; });
+  addEventListener("mouseup", () => { if (!down) return; down = false; track.classList.remove("drag"); if (moved) { const s = step(); track.scrollTo({ left: Math.round(track.scrollLeft / s) * s, behavior: "smooth" }); } });
+  track.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  track.querySelectorAll("img").forEach(i => i.draggable = false);
   tabs.forEach(t => t.addEventListener("click", () => {
     tabs.forEach(x => x.setAttribute("aria-selected", x === t));
     vids.forEach(v => { v.hidden = !(t.dataset.f === "all" || v.dataset.cat === t.dataset.f); });
+    track.scrollTo({ left: 0 }); requestAnimationFrame(update);
   }));
-})();
-
-// ---- Reviews slider ----
-(() => {
-  const rv = document.getElementById("rv");
-  if (!rv) return;
-  const slides = [...rv.querySelectorAll(".rv-slide")], dots = document.getElementById("rv-dots"), count = document.getElementById("rv-count");
-  const DUR = 7000, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let cur = 0, timer = null, paused = false;
-  slides.forEach((_, i) => { const d = document.createElement("button"); d.type = "button"; d.setAttribute("aria-label", "Review " + (i + 1)); d.innerHTML = "<i></i>"; d.onclick = () => show(i, true); dots.appendChild(d); });
-  const bar = () => {
-    [...dots.children].forEach((d, i) => { d.setAttribute("aria-current", i === cur); const b = d.querySelector("i"); b.style.transition = "none"; b.style.transform = i < cur ? "scaleX(1)" : "scaleX(0)"; });
-    if (reduce || paused) return;
-    const b = dots.children[cur].querySelector("i");
-    requestAnimationFrame(() => requestAnimationFrame(() => { b.style.transition = `transform ${DUR}ms linear`; b.style.transform = "scaleX(1)"; }));
-  };
-  const schedule = () => { clearTimeout(timer); if (!reduce && !paused) timer = setTimeout(() => show((cur + 1) % slides.length), DUR); };
-  const show = i => {
-    slides.forEach((s, k) => { s.classList.toggle("out", k === cur && k !== i); s.classList.toggle("on", k === i); s.setAttribute("aria-hidden", k !== i); });
-    cur = i; count.textContent = `${i + 1} / ${slides.length}`; bar(); schedule();
-  };
-  document.getElementById("rv-prev").onclick = () => show((cur + slides.length - 1) % slides.length);
-  document.getElementById("rv-next").onclick = () => show((cur + 1) % slides.length);
-  rv.addEventListener("mouseenter", () => { paused = true; clearTimeout(timer); bar(); });
-  rv.addEventListener("mouseleave", () => { paused = false; bar(); schedule(); });
-  let x0 = null;
-  rv.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
-  rv.addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show((cur + (dx < 0 ? 1 : slides.length - 1)) % slides.length); x0 = null; });
-  show(0);
+  update();
 })();

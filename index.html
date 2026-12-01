@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 
@@ -168,7 +168,8 @@
       <button type="button" role="tab" aria-selected="false" data-f="clay">Clay builds <span>4</span></button>
       <button type="button" role="tab" aria-selected="false" data-f="auto">Automation, APIs and AI <span>3</span></button>
     </div>
-    <div class="vids">
+    <div class="vid-slider">
+    <div class="vids" id="vids">
         <a class="card vid" data-cat="out" href="https://www.loom.com/share/2b07dbc8f576464e897091ba83d967ee" target="_blank" rel="noopener">
           <div class="vid-th"><img src="looms/loom-1.jpg" alt="Preview of the 19 meetings in 2 weeks from a tight ICP recording" loading="lazy"><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="vid-dur">2:43</span></div>
           <span class="tag">LinkedIn campaign</span>
@@ -229,6 +230,12 @@
           <h3>HeyReach data operations from the terminal</h3>
           <p>Running campaign and list operations from a command line instead of the interface.</p>
         </a>
+    </div>
+    <div class="vid-ctrl">
+      <button class="lv-arrow" id="vid-prev" type="button" aria-label="Previous videos">←</button>
+      <div class="vid-progress"><i id="vid-bar"></i></div>
+      <button class="lv-arrow" id="vid-next" type="button" aria-label="Next videos">→</button>
+    </div>
     </div>
   </div>
 </section>
@@ -457,6 +464,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=10"></script>
+<script src="site.js?v=12"></script>
 </body>
 </html>
