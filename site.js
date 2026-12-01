@@ -74,7 +74,7 @@ if (cv && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const p = i / LINES, amp = h * (0.08 + 0.12 * Math.sin(p * 3 + 1)), base = h * (0.36 + 0.14 * Math.sin(p * 2.2));
       const grad = ctx.createLinearGradient(0, 0, w, 0);
       const a = 0.14 + 0.5 * Math.pow(Math.sin(p * Math.PI), 2);
-      grad.addColorStop(0, "rgba(28,27,25,0)"); grad.addColorStop(0.5, `rgba(28,27,25,${a * 0.16})`); grad.addColorStop(1, "rgba(28,27,25,0)");
+      grad.addColorStop(0, "rgba(0,240,181,0)"); grad.addColorStop(0.5, `rgba(0,240,181,${a})`); grad.addColorStop(1, "rgba(0,240,181,0)");
       ctx.strokeStyle = grad; ctx.lineWidth = i % 4 === 0 ? 1.4 : 0.8;
       ctx.beginPath();
       for (let x = 0; x <= w; x += 8) {
