@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartAssist · Outbound systems for agencies and B2B teams</title>
+<meta name="description" content="SmartAssist builds and runs LinkedIn and email outbound systems: lists in Clay, campaigns in HeyReach and Instantly, and the automation that catches every reply and routes every meeting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="logo-mark">SA</span>SmartAssist</a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#team">Team</a>
+      <a href="#fit">Fit</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn btn-primary btn-sm js-book" href="#contact">Book a call</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="waves" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="eyebrow">GTM engineering for outbound agencies and B2B teams</div>
+      <h1>Outbound that catches every reply and <span class="serif">books the meeting.</span></h1>
+      <p class="lede">We build the lists, run the LinkedIn and email campaigns, and wire the automation behind them. Replies land in Slack in seconds, meetings reach your CRM, and the weekly report writes itself.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary js-book" href="#contact">Book a 20 minute call →</a>
+        <a class="btn btn-ghost" href="#work">See the work</a>
+      </div>
+      <p class="hero-note">White-label delivery for agencies. Done-for-you outbound for SaaS teams.</p>
+    </div>
+  </div>
+</header>
+
+
+<section class="proof" aria-label="Track record">
+  <div class="wrap">
+    <div class="stat"><b><span data-count="4.8">4.8</span>/5</b><span>average across 19 client reviews</span></div>
+    <div class="stat"><b data-count="26">26</b><span>client projects delivered</span></div>
+    <div class="stat"><b data-count="1400" data-suffix="+">1,400+</b><span>hours of hands-on build and delivery</span></div>
+    <div class="stat"><b data-count="19.3" data-suffix="%">19.3%</b><span>reply rate on our best campaign type, up from 1.8%</span></div>
+  </div>
+</section>
+
+<section id="who">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Who we work with</div>
+      <h2>Two kinds of teams hire us.</h2>
+    </div>
+    <div class="who-grid">
+      <div class="card">
+        <span class="tag">Outbound and lead-gen agencies</span>
+        <h3>You sell the strategy. We run delivery in the background.</h3>
+        <p>You close the client and write the brief. We build the lists, launch the campaigns, triage the inbox and send the report, under your name.</p>
+        <ul>
+          <li>Campaign setup per end client, with a QA gate before launch</li>
+          <li>Reply and meeting alerts in each client's Slack, kept apart by client</li>
+          <li>One operator who already knows HeyReach, Clay, Instantly and n8n</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">B2B SaaS teams, 10 to 100 people</span>
+        <h3>You want pipeline without hiring an outbound team first.</h3>
+        <p>We size your market, build the lists nobody sells, run the campaigns and hand every interested reply to the right rep with context.</p>
+        <ul>
+          <li>TAM sized from real data, not a guess on a slide</li>
+          <li>Signals that matter: hiring, funding, contract awards, website intent</li>
+          <li>Replies, meetings and notes routed into HubSpot</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">How the system works</div>
+      <h2>One path, from signal to <span class="serif">booked</span> meeting.</h2>
+      <p>Most outbound fails in the gaps between tools: a reply nobody saw, a meeting that never reached the CRM, a report that hid a broken sender. We build the whole path and the checks between the steps.</p>
+    </div>
+    <div class="live" id="live">
+      <div class="live-bar">
+        <span class="live-dot"></span><b>signal-to-meeting</b><span class="live-tag">n8n · production</span>
+        <span class="live-state" id="live-state">Executing</span>
+      </div>
+      <div class="live-body">
+        <div class="lv-canvas" id="lv-canvas">
+          <svg class="lv-wires" id="lv-wires" aria-hidden="true"></svg>
+          <div class="lv-node trig" data-i="0" style="--x:1%;--y:38%"><div class="lv-t"><span class="lv-ic">⏱</span>Every morning</div><small>Schedule trigger</small><span class="lv-n">1 run</span></div>
+          <div class="lv-node" data-i="1" style="--x:21%;--y:8%"><div class="lv-t"><span class="lv-ic">📡</span>New signals</div><small>Awards, hires, funding</small><span class="lv-n" data-to="412">0 items</span></div>
+          <div class="lv-node" data-i="2" style="--x:21%;--y:66%"><div class="lv-t"><span class="lv-ic">🧮</span>Match to market</div><small>Fit, size, region</small><span class="lv-n" data-to="138">0 items</span></div>
+          <div class="lv-node" data-i="3" style="--x:41%;--y:38%"><div class="lv-t"><span class="lv-ic">✉️</span>Enrich + verify</div><small>Waterfall, 3 providers</small><span class="lv-n" data-to="121">0 items</span></div>
+          <div class="lv-node ai" data-i="4" style="--x:61%;--y:8%"><div class="lv-t"><span class="lv-ic">✦</span>Score + write</div><small>Tier, reason, opener</small><span class="lv-n" data-to="47">0 items</span></div>
+          <div class="lv-node" data-i="5" style="--x:61%;--y:66%"><div class="lv-t"><span class="lv-ic">↗</span>Send</div><small>LinkedIn + email</small><span class="lv-n" data-to="47">0 items</span></div>
+          <div class="lv-node out" data-i="6" style="--x:81.5%;--y:38%"><div class="lv-t"><span class="lv-ic">✓</span>Reply: real yes</div><small>To the owner + CRM</small><span class="lv-n" data-to="3">0 items</span></div>
+        </div>
+        <div class="lv-log" id="lv-log" aria-live="off">
+          <div class="lv-log-h">Execution log</div>
+          <div class="lv-lines" id="lv-lines"></div>
+        </div>
+      </div>
+      <div class="live-cap">A simplified view of one workflow we build. Counts are illustrative, the shape is real.</div>
+    </div>
+    <div class="tools">
+      <span class="pill">Clay</span><span class="pill">HeyReach</span><span class="pill">Instantly</span><span class="pill">Smartlead</span><span class="pill">n8n</span><span class="pill">HubSpot</span><span class="pill">Slack</span><span class="pill">Apollo</span><span class="pill">Apify</span><span class="pill">Loopster</span><span class="pill">Cal.com</span><span class="pill">Fathom</span><span class="pill">Claude</span>
+    </div>
+  </div>
+</section>
+
+
+<section id="signals">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Why signals beat lists</div>
+      <h2>One signal is a list. Stacked signals are a <span class="serif">reason</span> to write.</h2>
+      <p>Everyone sees the funding announcement. Few see the contract award, the hiring post and the second pricing visit landing in the same week. Our workflows watch for those stacks and act on them. Try it.</p>
+    </div>
+    <div class="demo" id="signal-demo">
+      <div class="demo-left card">
+        <div class="tag">Example account · construction contractor, 120 staff</div>
+        <label class="sw"><input type="checkbox" name="award" checked><span></span>Won a public contract this week</label>
+        <label class="sw"><input type="checkbox" name="hiring" checked><span></span>Hiring 2 site managers</label>
+        <label class="sw"><input type="checkbox" name="leader"><span></span>New head of sales, 1 month in</label>
+        <label class="sw"><input type="checkbox" name="raise"><span></span>Raised funding 3 months ago</label>
+        <label class="sw"><input type="checkbox" name="pricing"><span></span>Visited your pricing page twice</label>
+      </div>
+      <div class="demo-right card">
+        <div class="d-row"><span class="d-k">Priority</span><span class="d-level" data-level="top"></span></div>
+        <div class="d-row"><span class="d-k">What it means</span><p class="d-why"></p></div>
+        <div class="d-row"><span class="d-k">Channel</span><p class="d-chan"></p></div>
+        <div class="d-row"><span class="d-k">First line we'd send</span><p class="d-msg"></p></div>
+      </div>
+    </div>
+    <div class="wf-table">
+      <div class="wf-head"><span>Workflow</span><span>Signal</span><span>Enrich</span><span>Score</span><span>Send</span></div>
+      <div class="wf-row"><span><b>Contract won</b></span><span>Public award feed, daily</span><span>Winner matched to company and buyer</span><span>Value and trade, cooldown on repeat winners</span><span>Email + LinkedIn within 48 hours</span></div>
+      <div class="wf-row"><span><b>Hiring to grow</b></span><span>Job posts, weekly</span><span>Role mapped to the person above it</span><span>Tier A, B or C by role and size</span><span>LinkedIn, then email</span></div>
+      <div class="wf-row"><span><b>Back on pricing</b></span><span>Website visits, hourly</span><span>Bots and in-app clicks removed</span><span>3+ visits in 7 days, one incl. pricing</span><span>Slack alert to the owner, same day</span></div>
+      <div class="wf-row"><span><b>Said yes</b></span><span>Reply on any channel, seconds</span><span>Phone, LinkedIn, past calls</span><span>AI checks it is a real yes</span><span>Right rep in Slack, nudge at 5 minutes</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Services</div>
+      <h2>Three ways to work with us.</h2>
+      <p>Fixed scope, fixed price, agreed before we start. Agencies usually start with one end client and add more once the first is live.</p>
+    </div>
+    <div class="services">
+      <div class="card service">
+        <span class="tag">Sprint · one-off</span>
+        <h3>Campaign setup</h3>
+        <div class="price">from €500 <small>per client</small></div>
+        <div class="kind">Live in about two weeks</div>
+        <ul>
+          <li>Brief, ICP and angle review</li>
+          <li>Lists built and enriched in Clay</li>
+          <li>Sequences loaded in HeyReach and Instantly</li>
+          <li>Every placeholder checked on every lead</li>
+          <li>QA gate, then launch</li>
+        </ul>
+        <a class="btn btn-ghost btn-sm js-book" href="#contact">Talk about a setup</a>
+      </div>
+      <div class="card service featured">
+        <span class="tag">Subscription · monthly</span>
+        <h3>Managed delivery</h3>
+        <div class="price">from €350 <small>per client / month</small></div>
+        <div class="kind">Cancel with 30 days notice</div>
+        <ul>
+          <li>Daily inbox triage and chase list</li>
+          <li>Weekly A/B tests and list swaps</li>
+          <li>Sender health and capacity checks</li>
+          <li>Weekly report, checked by a human</li>
+          <li>Monthly review with next steps</li>
+        </ul>
+        <a class="btn btn-primary btn-sm js-book" href="#contact">Talk about delivery</a>
+      </div>
+      <div class="card service">
+        <span class="tag">Sprint · one-off</span>
+        <h3>Automation layer</h3>
+        <div class="price">from €1,500 <small>per agency or team</small></div>
+        <div class="kind">Optional small retainer for upkeep</div>
+        <ul>
+          <li>Reply alerts to Slack, per client</li>
+          <li>Meeting booked routing to Slack, email and CRM</li>
+          <li>Daily chase list of who needs an answer</li>
+          <li>Weekly client reports on autopilot</li>
+          <li>Disconnect, low-leads and failure alerts</li>
+        </ul>
+        <a class="btn btn-ghost btn-sm js-book" href="#contact">Talk about automation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Client work</div>
+      <h2>What happened when we took over.</h2>
+      <p>Clients are anonymised. Every number comes from the client's own sending data, read back by hand.</p>
+    </div>
+    <div class="work-grid">
+      <a class="card work" href="work/grant-software.html">
+        <span class="tag">US grant software · LinkedIn + email</span>
+        <div class="big">8x</div><div class="big-sub">weekly reply rate, 1.03% to 8.17%</div>
+        <h3>An 80,000-name market rebuilt into the buyers who actually exist</h3>
+        <p>We read 1,603 replies, found the real reply rate was 0.9% not 3.74%, then rebuilt the list and the copy. Referral campaigns hit 19.3%.</p>
+        <span class="more">Read the case study →</span>
+      </a>
+      <a class="card work" href="work/consulting-signals.html">
+        <span class="tag">Tech consulting firm · Clay</span>
+        <div class="big">30</div><div class="big-sub">buying signals scored from 15+ sources</div>
+        <h3>A signal engine that finds executives who are hard to sell to</h3>
+        <p>A Clay system that enriches each account from 15+ sources, scores 30 signals of executive-level selling friction and drafts outreach from them.</p>
+        <span class="more">Read the case study →</span>
+      </a>
+      <a class="card work" href="work/agency-enrichment.html">
+        <span class="tag">B2B marketing agency · Clay</span>
+        <div class="big">85%+</div><div class="big-sub">verified email coverage from a waterfall</div>
+        <h3>Enrichment and routing for an agency's client campaigns</h3>
+        <p>Waterfall enrichment across several providers, AI personalisation and ICP scoring in Clay, then webhook routing into each client's CRM.</p>
+        <span class="more">Read the case study →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="quotes">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">What clients say</div>
+      <h2>Rated 4.8 out of 5 across 19 reviews.</h2>
+    </div>
+    <div class="quotes">
+      <div class="card quote-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Strong Clay automation skills and very reliable. Clean build, great communication, and the automation worked exactly as expected."</blockquote>
+        <div class="by">Marketing team · LinkedIn engagement data into Clay</div>
+      </div>
+      <div class="card quote-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"I run a tech consulting business that works with complex enterprise sales and very demanding large clients, and Zulifqar integrated into that environment quickly. He listens, asks..."</blockquote>
+        <div class="by">Founder · tech consulting firm</div>
+      </div>
+      <div class="card quote-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>26 projects and 1,400+ hours of delivery, with a 4.8 out of 5 average across 19 reviews.</blockquote>
+        <div class="by">Client record, Nov 2025 to Nov 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="systems">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Track record of our lead engineer</div>
+      <h2>Before SmartAssist, he ran delivery for 11 B2B accounts.</h2>
+      <p>Zee ran outbound for 11 client accounts at the in-house agency of one of the largest LinkedIn outreach platforms, and built the backend that ran it. These are systems he designed there. The clients were the platform's, so they stay unnamed.</p>
+    </div>
+    <div class="systems">
+      <div class="card sys">
+        <span class="tag">Silent failure, found and fixed</span>
+        <div class="delta"><s>9</s><b>110</b></div>
+        <h3>A chase list that was hiding 92% of conversations</h3>
+        <p>A rate limit was dropping campaigns without an error. Throttled every fetch to one a second across 10 clients, then proved it with a zero-failure run.</p>
+      </div>
+      <div class="card sys">
+        <span class="tag">Spanish construction marketplace</span>
+        <div class="delta"><s>27%</s><b>87%</b></div>
+        <h3>A public contract-award signal that names the winner's buyer</h3>
+        <p>Daily feed of awarded construction contracts, matched to companies by stripping legal suffixes, then to the people who buy. Valid emails went from 31% to 96.7%.</p>
+      </div>
+      <div class="card sys">
+        <span class="tag">US medical marketing agency</span>
+        <div class="delta"><s>3,400</s><b>16,000</b></div>
+        <h3>A market four times bigger than the client thought</h3>
+        <p>Re-measured the addressable market of practice owners, then built 7 campaigns and a 50-account ABM program on top of it.</p>
+      </div>
+      <div class="card sys">
+        <span class="tag">Agency delivery backend</span>
+        <div class="delta"><b>0.18%</b><s style="text-decoration:none">failure rate</s></div>
+        <h3>Reply alerts, meeting routing and reports for 11 clients</h3>
+        <p>An n8n backend running about 19,300 times a week. 75+ meetings routed into client Slack and CRM in three months, with a guardrail on every workflow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="fit">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Fit</div>
+      <h2>We are a good fit for some teams. Not for all.</h2>
+    </div>
+    <div class="who-grid">
+      <div class="card"><span class="tag">A good fit if you</span><ul>
+        <li>Have an offer that already sells, and want more of the right conversations</li>
+        <li>Want the system built in your own tools and accounts, so you keep it</li>
+        <li>Have one person who owns the outcome and answers within a day</li>
+        <li>Are happy to test, read the replies and change course on evidence</li>
+      </ul></div>
+      <div class="card not"><span class="tag">Not a fit if you</span><ul>
+        <li>Want a guaranteed number of meetings before we have seen your market</li>
+        <li>Want to blast a bought list at maximum volume</li>
+        <li>Need a full marketing agency for ads, SEO and content</li>
+        <li>Can't give access to the sending tools or a decision maker</li>
+      </ul></div>
+    </div>
+    <div class="compare">
+      <div class="c-row c-head"><span></span><span class="c-us">SmartAssist</span><span>Lead-gen agency</span><span>In-house hire</span><span>Freelance VA</span></div>
+      <div class="c-row"><span>Builds the lists and the automation</span><span class="c-us">Both</span><span>Lists only</span><span>Depends on the hire</span><span>Clicks buttons</span></div>
+      <div class="c-row"><span>Whose accounts and data</span><span class="c-us">Yours</span><span>Often theirs</span><span>Yours</span><span>Yours</span></div>
+      <div class="c-row"><span>Every reply caught and routed</span><span class="c-us">In seconds, to Slack</span><span>Weekly export</span><span>If they build it</span><span>Manual</span></div>
+      <div class="c-row"><span>Time to first campaign</span><span class="c-us">About 2 weeks</span><span>2 to 4 weeks</span><span>2 to 3 months to hire and ramp</span><span>Fast, then stalls</span></div>
+      <div class="c-row"><span>Documented so you can run it</span><span class="c-us">Yes, handover doc</span><span>No</span><span>Leaves with the person</span><span>No</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap founder">
+    <div class="portrait"><img src="zee.jpg" alt="Zee Essa, founder of SmartAssist"></div>
+    <div>
+      <div class="eyebrow">Who runs your account</div>
+      <h2 style="margin:12px 0 18px">Zee Essa, lead GTM engineer.</h2>
+      <p>I started in sales, as a rep and then an account executive, so I judge every build by meetings and revenue, not activity. Then I moved into GTM engineering and spent the last two years building outbound systems end to end.</p>
+      <p>You work with me directly. No account manager in the middle, no junior learning on your campaigns.</p>
+      <div class="timeline">
+        <div><span>2026</span>Ran outbound and built the automation backend for 11 client accounts at a LinkedIn outreach platform's in-house agency. Then built sales routing, meeting briefs and intent alerts for its own GTM team.</div>
+        <div><span>2025 to 2026</span>Clay and outbound systems for consultancies, agencies and SaaS teams. 26 projects, rated 4.8 out of 5.</div>
+        <div><span>2024 to 2025</span>Built an outbound engine from zero for an immigration services firm: 2,000+ qualified leads a quarter.</div>
+        <div><span>2023 to 2024</span>Enterprise seller in construction software: 15+ demos a month, six enterprise customers closed.</div>
+        <div><span>Education</span>BS Software Engineering. MBA.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">FAQ</div>
+      <h2>Questions we get on the first call.</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Do you guarantee meetings?</summary><p>No. Anyone who guarantees meetings before seeing your market is guessing. We guarantee the work: a sized market, clean lists, campaigns that pass QA, every reply caught and a weekly report that shows what is and is not working.</p></details>
+      <details><summary>Can you work white-label under our agency's name?</summary><p>Yes. That is most of our agency work. We use your tools and workspaces, your clients never see our name, and we sign an NDA before kickoff.</p></details>
+      <details><summary>Which tools do we need?</summary><p>Usually HeyReach for LinkedIn and Instantly or Smartlead for email, plus Clay for lists. If you already use something else we will tell you honestly whether it is worth switching. Automations run on n8n and post to Slack.</p></details>
+      <details><summary>How do you handle our data and logins?</summary><p>Access through a password manager or invited seats, never pasted into chat. Each client is kept in its own workspace and channel, so one client's data cannot reach another. When we finish, access is removed and keys are rotated.</p></details>
+      <details><summary>How fast can we start?</summary><p>Kickoff within a week of signing. First campaigns are usually live in about two weeks, depending on how quickly sending accounts are ready.</p></details>
+      <details><summary>What does it cost?</summary><p>Setup from €500 per client, managed delivery from €350 per client a month, and the automation layer from €1,500. You get a fixed quote after a 20 minute call.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="eyebrow" style="margin-bottom:18px">Next step</div>
+    <h2>Send us your market and offer. We'll tell you how we'd approach it.</h2>
+    <p>A 20 minute call. You leave with a rough market size, the first two angles we'd test and a fixed quote.</p>
+    <a class="btn btn-primary js-book" href="#contact">Book a 20 minute call →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 SmartAssist · Outbound systems for agencies and B2B teams</span>
+    <span><a class="js-mail" href="#">email</a> &nbsp; <a class="js-linkedin" href="https://www.linkedin.com/in/zee195">LinkedIn</a></span>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
